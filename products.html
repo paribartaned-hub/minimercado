@@ -6,14 +6,40 @@
     <link rel="stylesheet" href="paintmercado.css">
   </head>
   <body>
-    <header>
-      <h1>Karuna Mini-Mercado</h1>
-      <p>Tudo fresquinho, perto de si</p>
-      <nav>
-        <a href="index.html">Início</a>
-        <a href="products.html">Produtos</a>
-      </nav>
-    </header>
+ <header class="navbar">
+  <div class="nav-container">
+    <!-- Logo & Shop Name -->
+    <a href="index.html" class="brand">
+      <div class="logo-box"><span>K</span></div>
+      <div>
+        <h1>KARUNA</h1>
+        <small>Minimercado</small>
+      </div>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links">
+      <a href="index.html">Início</a>
+      <a href="products.html">Produtos</a>
+    </nav>
+
+    <!-- Search Bar -->
+    <form class="search-form" onsubmit="handleHeaderSearch(event)">
+      <input 
+        type="text" 
+        id="site-search" 
+        placeholder="Pesquisar produtos..." 
+        aria-label="Pesquisar produtos"
+      />
+      <button type="submit">🔍</button>
+    </form>
+
+    <!-- Shopping Cart Button -->
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Carrinho (<span id="cart-count">0</span>)
+    </button>
+  </div>
+</header>
     <main id="lista-produtos"><p>A carregar…</p></main>
     <footer>
       <p>Freitas Gazul Street 9B </p>
