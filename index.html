@@ -8,15 +8,40 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
   </head>
   <body>
-    <header>
-      <h1>Karuna Mini-Mercado</h1>
-      <p>Tudo o que precisas, mesmo aqui ao lado 🛒</p>
-      <p>Agora Online</p>
-      <nav>
-  <a href="index.html">Início</a>
-  <a href="products.html">Produtos</a>
-</nav>
-    </header>
+   <header class="navbar">
+  <div class="nav-container">
+    <!-- Logo & Shop Name -->
+    <a href="index.html" class="brand">
+      <div class="logo-box"><span>K</span></div>
+      <div>
+        <h1>KARUNA</h1>
+        <small>Minimercado</small>
+      </div>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links">
+      <a href="index.html">Início</a>
+      <a href="products.html">Produtos</a>
+    </nav>
+
+    <!-- Search Bar -->
+    <form class="search-form" onsubmit="handleHeaderSearch(event)">
+      <input 
+        type="text" 
+        id="site-search" 
+        placeholder="Pesquisar produtos..." 
+        aria-label="Pesquisar produtos"
+      />
+      <button type="submit">🔍</button>
+    </form>
+
+    <!-- Shopping Cart Button -->
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Carrinho (<span id="cart-count">0</span>)
+    </button>
+  </div>
+</header>
     <main>
       <section id="sobre" class="card">
         <h2>Sobre nós</h2>
