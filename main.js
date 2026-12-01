@@ -85,9 +85,8 @@ async function loadStoreInfo() {
     li.textContent = linha.trim();
     lista.append(li);
   }
-
   document.querySelector("#endereco").textContent = data.address;
   document.querySelector("#telefone").textContent = data.phone;
 }
-
+if (document.querySelector("#endereco")
 loadStoreInfo().catch(err => console.error("loadStoreInfo failed:", err))
