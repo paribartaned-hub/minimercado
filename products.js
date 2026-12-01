@@ -55,3 +55,20 @@ async function loadProducts() {
 </div>
 `
 loadProducts().catch(err => console.error("#listaproducts failed:", err))
+
+window.filterProductsBySearch = function(query) {
+  const term = query.toLowerCase();
+  const cards = document.querySelectorAll('.product-card');
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(term) ? 'block' : 'none';
+  });
+};
+
+// Check if user searched from index.html
+const urlParams = new URLSearchParams(window.location.search);
+const initialQuery = urlParams.get('q');
+if (initialQuery) {
+  document.getElementById('site-search').value = initialQuery;
+  setTimeout(() => window.filterProductsBySearch(initialQuery), 600);
+}
