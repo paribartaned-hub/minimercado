@@ -47,7 +47,7 @@ async function loadProducts() {
 // Inside your product rendering loop in products.js:
 `
 <div class="product-card">
-  <h3>${product.name}</h3>
+  <h3>${products.name}</h3>
   <p>Preço: ${Number(product.price).toFixed(2)} €</p>
   <button onclick="addToCart('${product.name.replace(/'/g, "\\'")}', ${product.price})" class="cart-btn">
     + Adicionar
