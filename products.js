@@ -6,7 +6,7 @@ function formatPrice(price) {
 
 function renderProducts(products) {
   const lista = document.querySelector("#lista-produtos");
-  lista.innerHTML = ""; // Clears "A carregar produtos..."
+  lista.innerHTML = "";
 
   if (!products || products.length === 0) {
     lista.innerHTML = "<p>Nenhum produto encontrado.</p>";
@@ -31,27 +31,21 @@ function renderProducts(products) {
     preco.className = "preco-tag";
     preco.textContent = formatPrice(produto.price);
 
-    card.append(nome, preco);
+    // Always show the Add to Cart button (no "Esgotado" badge)
+    const addBtn = document.createElement("button");
+    addBtn.className = "add-product-btn";
+    addBtn.textContent = "+ Adicionar";
+    addBtn.onclick = () => {
+      if (typeof window.addToCart === "function") {
+        window.addToCart(produto.name, produto.price);
+        addBtn.textContent = "✓ Adicionado!";
+        setTimeout(() => (addBtn.textContent = "+ Adicionar"), 900);
+      } else {
+        alert("Erro: cart.js não foi carregado.");
+      }
+    };
 
-    if (!produto.in_stock) {
-      const badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = "Esgotado";
-      card.append(badge);
-    } else {
-      const addBtn = document.createElement("button");
-      addBtn.className = "add-product-btn";
-      addBtn.textContent = "+ Adicionar";
-      addBtn.onclick = () => {
-        if (window.addToCart) {
-          window.addToCart(produto.name, produto.price);
-          addBtn.textContent = "✓ Adicionado!";
-          setTimeout(() => (addBtn.textContent = "+ Adicionar"), 900);
-        }
-      };
-      card.append(addBtn);
-    }
-
+    card.append(nome, preco, addBtn);
     lista.append(card);
   }
 }
