@@ -16,16 +16,29 @@ function renderProducts(products) {
     return;
   }
 
+  const fallbackSvg =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+        <rect width="300" height="200" fill="#f0fdf4"/>
+        <circle cx="150" cy="85" r="32" fill="#dcfce7"/>
+        <text x="150" y="95" font-size="30" text-anchor="middle">🛒</text>
+        <text x="150" y="142" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#15803d" text-anchor="middle">Karuna Mini-Mercado</text>
+      </svg>`
+    );
+
   for (const produto of products) {
     const card = document.createElement("div");
     card.className = "card produto";
 
-    if (produto.photo_url) {
-      const foto = document.createElement("img");
-      foto.src = produto.photo_url;
-      foto.alt = produto.name;
-      card.append(foto);
-    }
+    // Always render an image (real photo_url or clean fallback SVG)
+    const foto = document.createElement("img");
+    foto.src = produto.photo_url ? produto.photo_url : fallbackSvg;
+    foto.alt = produto.name;
+    foto.onerror = () => {
+      foto.src = fallbackSvg;
+    };
+    card.append(foto);
 
     // Category pill badge
     const catBadge = document.createElement("span");
@@ -75,7 +88,6 @@ function applyFilters() {
 window.filterByCategory = function (category, btnElement) {
   currentCategory = category;
 
-  // Highlight the active button
   document.querySelectorAll(".cat-btn").forEach((btn) => btn.classList.remove("active"));
   if (btnElement) btnElement.classList.add("active");
 
