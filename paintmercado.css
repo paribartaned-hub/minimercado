@@ -46,6 +46,13 @@ body {
   color: #15803d;
 }
 
+.nav-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .logo-box {
   width: 42px;
   height: 42px;
