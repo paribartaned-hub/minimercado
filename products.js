@@ -1,5 +1,8 @@
 import { supabase } from "./supa.js";
 
+let allProducts = [];
+let currentCategory = "Todos";
+
 function formatPrice(price) {
   return Number(price).toFixed(2).replace(".", ",") + " €";
 }
@@ -9,7 +12,7 @@ function renderProducts(products) {
   lista.innerHTML = "";
 
   if (!products || products.length === 0) {
-    lista.innerHTML = "<p>Nenhum produto encontrado.</p>";
+    lista.innerHTML = "<p>Nenhum produto encontrado nesta categoria.</p>";
     return;
   }
 
@@ -24,6 +27,11 @@ function renderProducts(products) {
       card.append(foto);
     }
 
+    // Category pill badge
+    const catBadge = document.createElement("span");
+    catBadge.className = "cat-tag";
+    catBadge.textContent = produto.category || "Mercearia";
+
     const nome = document.createElement("h3");
     nome.textContent = produto.name;
 
@@ -31,7 +39,6 @@ function renderProducts(products) {
     preco.className = "preco-tag";
     preco.textContent = formatPrice(produto.price);
 
-    // Always show the Add to Cart button (no "Esgotado" badge)
     const addBtn = document.createElement("button");
     addBtn.className = "add-product-btn";
     addBtn.textContent = "+ Adicionar";
@@ -40,15 +47,44 @@ function renderProducts(products) {
         window.addToCart(produto.name, produto.price);
         addBtn.textContent = "✓ Adicionado!";
         setTimeout(() => (addBtn.textContent = "+ Adicionar"), 900);
-      } else {
-        alert("Erro: cart.js não foi carregado.");
       }
     };
 
-    card.append(nome, preco, addBtn);
+    card.append(catBadge, nome, preco, addBtn);
     lista.append(card);
   }
 }
+
+function applyFilters() {
+  const searchInput = document.getElementById("site-search");
+  const term = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+  const filtered = allProducts.filter((p) => {
+    const prodCat = (p.category || "Mercearia").toLowerCase();
+    const matchesCategory =
+      currentCategory === "Todos" || prodCat === currentCategory.toLowerCase();
+    const matchesSearch =
+      p.name.toLowerCase().includes(term) || prodCat.includes(term);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  renderProducts(filtered);
+}
+
+window.filterByCategory = function (category, btnElement) {
+  currentCategory = category;
+
+  // Highlight the active button
+  document.querySelectorAll(".cat-btn").forEach((btn) => btn.classList.remove("active"));
+  if (btnElement) btnElement.classList.add("active");
+
+  applyFilters();
+};
+
+window.filterProductsBySearch = function () {
+  applyFilters();
+};
 
 async function loadProducts() {
   const { data, error } = await supabase.from("products").select("*");
@@ -57,25 +93,17 @@ async function loadProducts() {
     document.querySelector("#lista-produtos").innerHTML = "<p>Erro ao carregar produtos.</p>";
     return;
   }
-  renderProducts(data);
 
-  // Filter if user searched from index.html
+  allProducts = data || [];
+
   const urlParams = new URLSearchParams(window.location.search);
   const initialQuery = urlParams.get("q");
   if (initialQuery) {
     const searchInput = document.getElementById("site-search");
     if (searchInput) searchInput.value = initialQuery;
-    window.filterProductsBySearch(initialQuery);
   }
-}
 
-window.filterProductsBySearch = function (query) {
-  const term = query.toLowerCase();
-  const cards = document.querySelectorAll(".produto");
-  cards.forEach((card) => {
-    const text = card.textContent.toLowerCase();
-    card.style.display = text.includes(term) ? "flex" : "none";
-  });
-};
+  applyFilters();
+}
 
 loadProducts().catch((err) => console.error("loadProducts failed:", err));
