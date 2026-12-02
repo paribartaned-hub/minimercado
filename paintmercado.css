@@ -426,3 +426,46 @@ body {
   font-size: 1rem;
   cursor: pointer;
 }
+
+/* Category Filter Bar */
+.category-bar {
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cat-btn {
+  background: #ffffff;
+  color: #1f2937;
+  border: 2px solid #e5e7eb;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cat-btn:hover {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.cat-btn.active {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+
+.cat-tag {
+  font-size: 0.75rem;
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
