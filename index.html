@@ -122,7 +122,7 @@
       </div>
     </footer>
 
-    <!-- Slide-out Shopping Cart -->
+   <!-- Slide-out Shopping Cart -->
     <div id="cart-drawer" class="cart-drawer">
       <div class="cart-header">
         <h3>A Sua Lista de Compras</h3>
@@ -134,6 +134,20 @@
       </div>
 
       <div class="cart-footer">
+        <div class="delivery-options">
+          <label>
+            <input type="radio" name="delivery-method" value="Levantamento na Loja" checked onchange="toggleDeliveryAddress()" />
+            🏪 Levantamento na Loja
+          </label>
+          <label>
+            <input type="radio" name="delivery-method" value="Entrega ao Domicílio" onchange="toggleDeliveryAddress()" />
+            🚚 Entrega ao Domicílio
+          </label>
+          <div id="delivery-address-box" style="display: none; margin-top: 8px;">
+            <input type="text" id="delivery-address" placeholder="Rua, número e andar (Lisboa)..." class="address-input" />
+          </div>
+        </div>
+
         <div class="cart-total">
           <span>Total Estimado:</span>
           <strong id="cart-total">0,00 €</strong>
@@ -144,7 +158,6 @@
       </div>
     </div>
     <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
-
     <!-- Scripts -->
     <script src="cart.js"></script>
     <script type="module" src="main.js"></script>
